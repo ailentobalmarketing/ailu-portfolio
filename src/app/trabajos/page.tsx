@@ -6,7 +6,7 @@ import { meta } from "@/lib/seo";
 export const metadata = meta({
   title: "Trabajos",
   description:
-    "Proyectos de contenido, pauta, UGC e identidad para marcas de calzado, bienestar, alimentos y comercio local.",
+    "Estrategia comercial, campañas y marca para empresas de calzado, servicios, bienestar y alimentos.",
   path: "/trabajos",
 });
 
@@ -27,7 +27,7 @@ export default function Trabajos() {
         </Reveal>
       )}
 
-      <div className="mt-[clamp(2.5rem,2rem+3vw,4.5rem)] grid gap-x-[clamp(1rem,0.5rem+2vw,2.5rem)] gap-y-[clamp(2.5rem,2rem+3vw,4.5rem)] md:grid-cols-2">
+      <div className="mt-[clamp(2.5rem,2rem+3vw,4.5rem)] grid gap-x-[clamp(1rem,0.5rem+2vw,2.5rem)] gap-y-[clamp(2.5rem,2rem+3vw,4.5rem)] grid-cols-2 lg:grid-cols-3">
         {proyectos.map((p, i) => (
           <Reveal key={p.slug} delay={0.06 * (i % 2)}>
             <WorkCard proyecto={p} priority={i === 0} />

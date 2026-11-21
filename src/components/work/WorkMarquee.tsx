@@ -2,10 +2,10 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import TransitionLink from "@/components/layout/TransitionLink";
-import { esVideo, proyectos } from "@/data/work";
+import { proyectos } from "@/data/work";
 
 /**
- * Cinta con todas las fotos de todos los proyectos, cada una linkeando a su
+ * Cinta con los logos de las marcas (antes eran las fotos), cada uno linkeando a su
  * detalle. Los videos quedan afuera: cuatro loops corriendo en un riel que ya
  * se mueve solo es ruido, y peso.
  *
@@ -28,32 +28,21 @@ const VELOCIDAD = 0.4; // px por frame ≈ 24 px/s
 const REANUDAR_MS = 2500;
 
 /**
- * Las fotos van intercaladas entre proyectos, no agrupadas por marca: en orden
- * de archivo la cinta arrancaba con las ocho de Batistella seguidas.
- *
- * Cada foto recibe una posición relativa DENTRO de su proyecto —la tercera de
- * cinco vale 0.5— y después se ordena todo por esa posición. Un proyecto con
- * ocho fotos se reparte a lo largo de toda la cinta igual que uno con tres, así
- * que no quedan dos de la misma marca pegadas ni una tanda al final.
- *
- * Es determinista a propósito, NO `Math.random()`: este componente se renderiza
- * en el servidor y también en el cliente, y dos órdenes distintos rompen la
- * hidratación. Se ve mezclado y es siempre el mismo orden.
+ * Desde el 21/11/2026 la cinta muestra los LOGOS de las marcas, no las piezas:
+ * Ailu no quiere que el portfolio se lea como una muestra de diseños. Cada logo
+ * lleva a su caso. Se repite la lista dos veces para que el set sea más ancho
+ * que la pantalla y el loop no se corte.
  */
-const slides = proyectos
-  .flatMap((p) =>
-    p.piezas.filter((x) => !esVideo(x)).map((f, i) => ({
-      key: `${p.slug}-${i}`,
-      src: f.src,
-      w: f.w,
-      h: f.h,
-      alt: f.alt ?? `${p.nombre} — ${p.rubro}`,
-      slug: p.slug,
-      nombre: p.nombre,
-      pos: (i + 0.5) / p.piezas.filter((x) => !esVideo(x)).length,
-    })),
-  )
-  .sort((a, b) => a.pos - b.pos);
+const marcas = proyectos.filter((p) => p.logo);
+const slides = [...marcas, ...marcas].map((p, i) => ({
+  key: `${p.slug}-${i}`,
+  src: p.logo as string,
+  w: 1080,
+  h: 1350,
+  alt: `Logo de ${p.nombre}`,
+  slug: p.slug,
+  nombre: p.nombre,
+}));
 
 function Tira({ copia = false }: { copia?: boolean }) {
   return (
@@ -167,7 +156,7 @@ export default function WorkMarquee({ className }: { className?: string }) {
   if (vacia) return null;
 
   return (
-    <div className={className} aria-label="Últimos trabajos">
+    <div className={className} aria-label="Marcas con las que trabajé">
       <ul
         ref={ref}
         className="marquee-rail flex gap-2 overflow-x-auto overscroll-x-contain"

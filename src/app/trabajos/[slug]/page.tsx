@@ -24,9 +24,10 @@ export async function generateMetadata({
     description: `${p.resumen} ${p.rubro}.`,
     path: `/trabajos/${p.slug}`,
     // La misma portada que la grilla: la primera pieza, o su poster si es video.
-    image: esVideo(p.piezas[0])
-      ? (p.piezas[0].poster ?? p.piezas.find((x) => !esVideo(x))?.src)
-      : p.piezas[0]?.src,
+    image:
+      p.piezas[0] && esVideo(p.piezas[0])
+        ? (p.piezas[0].poster ?? p.piezas.find((x) => !esVideo(x))?.src)
+        : (p.piezas[0]?.src ?? p.logo),
   });
 }
 
@@ -89,6 +90,12 @@ export default async function Caso({ params }: PageProps<"/trabajos/[slug]">) {
               <dt className="u-eyebrow">Rubro</dt>
               <dd className="text-[length:var(--step--1)]">{p.rubro}</dd>
             </div>
+            {p.rol && (
+              <div className="border-b border-line py-3">
+                <dt className="u-eyebrow">Rol</dt>
+                <dd className="mt-2 text-[length:var(--step--1)]">{p.rol}</dd>
+              </div>
+            )}
             <div className="border-b border-line py-3">
               <dt className="u-eyebrow">Qué hice</dt>
               <dd className="mt-2 flex flex-col gap-1">
@@ -99,59 +106,123 @@ export default async function Caso({ params }: PageProps<"/trabajos/[slug]">) {
                 ))}
               </dd>
             </div>
+            {p.enlace && (
+              <div className="border-b border-line py-3">
+                <a
+                  href={p.enlace.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="u-eyebrow transition-opacity duration-500 ease-[var(--ease-soft)] hover:opacity-60"
+                >
+                  {p.enlace.texto} ↗
+                </a>
+              </div>
+            )}
           </dl>
         </Reveal>
       </div>
 
-      {/* Grilla prolija de 2 columnas en celular y 3 en compu, con las piezas
-          alineadas arriba. Antes era un mosaico en `columns` con una columna
-          desfasada; Ailu pidió algo más limpio y centrado (28/09/2026). */}
-      {/* Si las piezas tienen `grupo`, cada colección va con su título y su
-          propio mosaico. Sin grupos queda un único mosaico sin título. */}
+      {/* La campaña por etapas va primero: lo que Ailu quiere mostrar es el
+          enfoque estratégico y el armado, no el diseño suelto (21/11/2026).
+          Cada etapa: número, qué se buscó y, al costado, sus piezas chicas
+          en formato historia. */}
+      {p.campana && (
+        <section className="mt-[var(--section-y)]">
+          <Reveal>
+            <h2 className="u-eyebrow border-b border-line pb-3">
+              {p.campana.titulo}
+            </h2>
+          </Reveal>
+          <ol>
+            {p.campana.fases.map((fase, fi) => (
+              <li
+                key={fase.titulo}
+                className="grid gap-6 border-b border-line py-[clamp(1.75rem,1rem+2vw,3rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-[clamp(2rem,1rem+4vw,5rem)]"
+              >
+                <Reveal>
+                  <p className="u-eyebrow text-muted">
+                    {String(fi + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 text-step-1 tracking-[-0.02em]">
+                    {fase.titulo}
+                  </h3>
+                  <p className="mt-3 max-w-[34ch] text-ink/80">{fase.texto}</p>
+                </Reveal>
+                <Reveal delay={0.06}>
+                  <div className="grid grid-cols-3 gap-[clamp(0.4rem,0.2rem+1vw,0.9rem)]">
+                    {fase.piezas.map((f, i) => (
+                      <Marco key={f.src} pieza={f} alt={f.alt ?? `${p.nombre}: ${fase.titulo}`} historia sizes="(max-width: 767px) 33vw, 14rem" priority={fi === 0 && i === 0} />
+                    ))}
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {/* El resto de las piezas, más chicas: acompañan, no son lo principal.
+          Si tienen `grupo`, cada acción va con su título. */}
       {agrupar(p.piezas).map((g, gi) => (
         <section key={g.titulo ?? gi} className="mt-[var(--section-y)]">
-          {g.titulo && (
-            <Reveal>
-              <h2 className="u-eyebrow border-b border-line pb-3">
-                {g.titulo}
-              </h2>
-            </Reveal>
-          )}
-          <div
-            className={cn(
-              "grid grid-cols-2 items-start gap-[clamp(0.4rem,0.2rem+1.4vw,1.25rem)] md:grid-cols-3",
-              g.titulo && "mt-6",
-            )}
-          >
+          <Reveal>
+            <h2 className="u-eyebrow border-b border-line pb-3">
+              {g.titulo ?? "Piezas"}
+            </h2>
+          </Reveal>
+          <div className="mt-6 grid grid-cols-3 items-start gap-[clamp(0.4rem,0.2rem+1vw,0.9rem)] md:grid-cols-4 lg:grid-cols-5">
             {g.piezas.map((f, i) => (
-              <Reveal
-                key={f.src}
-              >
-                {esVideo(f) ? (
-                  <VideoPieza
-                    src={f.src}
-                    poster={f.poster}
-                    w={f.w}
-                    h={f.h}
-                    alt={f.alt ?? `${p.nombre} — pieza en video`}
-                    sonido={f.sonido}
-                  />
-                ) : (
-                  <Image
-                    src={f.src}
-                    alt={f.alt ?? `${p.nombre} — ${i + 1}`}
-                    width={f.w}
-                    height={f.h}
-                    sizes="(max-width: 767px) 50vw, (max-width: 1344px) 33vw, 28rem"
-                    priority={gi === 0 && i === 0}
-                    className="w-full"
-                  />
-                )}
+              <Reveal key={f.src}>
+                <Marco
+                  pieza={f}
+                  alt={f.alt ?? `${p.nombre} — ${i + 1}`}
+                  sizes="(max-width: 767px) 33vw, (max-width: 1023px) 25vw, 16rem"
+                  priority={!p.campana && gi === 0 && i === 0}
+                />
               </Reveal>
             ))}
           </div>
         </section>
       ))}
     </article>
+  );
+}
+
+/** Una pieza en su marco: 4:5 para posteos, 9:16 para las historias de una
+    campaña. Recortada al centro, así la grilla queda pareja. */
+function Marco({
+  pieza: f,
+  alt,
+  sizes,
+  historia = false,
+  priority = false,
+}: {
+  pieza: Pieza;
+  alt: string;
+  sizes: string;
+  historia?: boolean;
+  priority?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative overflow-hidden bg-paper-soft [&>div]:h-full [&_video]:h-full [&_video]:w-full [&_video]:object-cover",
+        historia ? "aspect-[9/16]" : "aspect-[4/5]",
+      )}
+    >
+      {esVideo(f) ? (
+        <VideoPieza src={f.src} poster={f.poster} w={f.w} h={f.h} alt={alt} sonido={f.sonido} />
+      ) : (
+        <Image
+          src={f.src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          style={f.encuadre ? { objectPosition: f.encuadre } : undefined}
+          className="object-cover"
+        />
+      )}
+    </div>
   );
 }

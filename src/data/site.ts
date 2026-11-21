@@ -7,9 +7,9 @@
 
 export const site = {
   nombre: "Ailén Tobal",
-  rol: "Marketing digital y gestión de redes",
+  rol: "Marketing y E-commerce",
   descripcion:
-    "Estrategia, contenido y campañas de Meta Ads que se miden y se optimizan.",
+    "Estrategia comercial y campañas para marcas que venden online y en tienda.",
   ubicacion: "Argentina",
   email: "ailentobal.marketing@gmail.com",
   telefono: "+54 2944 393813",
@@ -17,14 +17,14 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/ailén-tobal",
   url: "https://ailentobal.com.ar",
   /** Para el JSON-LD: a qué se dedica, en vocabulario de schema.org. */
-  ocupacion: "Especialista en marketing digital y gestión de redes sociales",
+  ocupacion: "Especialista en marketing y e-commerce",
   sabeSobre: [
-    "Marketing digital",
-    "Gestión de redes sociales",
+    "Marketing y e-commerce",
+    "Estrategia comercial",
+    "Campañas comerciales",
+    "Trade marketing",
     "Meta Ads",
-    "Estrategia de contenido",
-    "Producción audiovisual",
-    "Google Business Profile",
+    "Diseño y contenido",
   ],
 } as const;
 
@@ -52,9 +52,9 @@ export const nav = [
 export const bio = {
   titular: "Hola, soy Ailén.",
   parrafos: [
-    "Soy Técnica Superior en Comercialización y me dedico al marketing digital y a las redes sociales. Empecé en ventas y atención al público, y de a poco pasé al marketing.",
-    "Hace varios años trabajo con marcas de distintos rubros, ayudándolas a encontrar su voz en redes y a conectar con su gente.",
-    "Me divierte lo que hago. Disfruto mucho la parte creativa y ver cómo una idea se convierte en contenido.",
+    "Empecé a trabajar con marcas mientras terminaba la secundaria y nunca paré. Me formé en Comercialización, pasé por ventas y atención al público, y de a poco el marketing se volvió mi lugar.",
+    "Me gusta entender el negocio antes de diseñar: qué se vende, a quién y por qué. Desde ahí armo la estrategia, pienso las campañas, diseño las piezas y miro los números para ajustar.",
+    "Soy curiosa, organizada y muy de hacer. Me divierte la parte creativa tanto como ver una idea funcionando en el mundo real, y siempre estoy aprendiendo algo nuevo.",
   ],
 } as const;
 
@@ -63,32 +63,41 @@ export type Bloque = { titulo: string; items: string[] };
 /** Lo que hace, en cuatro bloques de una línea cada uno. */
 export const queHago: Bloque[] = [
   {
-    titulo: "Estrategia",
-    items: ["Objetivos, público y pilares de contenido"],
+    titulo: "Estrategia comercial",
+    items: ["Objetivos, oferta y plan de ventas para tienda física y online"],
   },
   {
-    titulo: "Contenido",
-    items: ["Piezas y videos para redes, de la idea a la edición"],
+    titulo: "Campañas",
+    items: ["Hot Sale, Cyber, Black Friday y fechas clave, de la previa al cierre"],
   },
   {
-    titulo: "Pauta",
-    items: ["Campañas en Meta Ads que se miden y se ajustan"],
+    titulo: "E-commerce y pauta",
+    items: ["Tienda online, Meta Ads y punto de venta alineados"],
   },
   {
-    titulo: "UGC",
-    items: ["Videos con mi cara y mi voz para tu marca"],
+    titulo: "Datos, IA y clientes",
+    items: ["Análisis de resultados, informes y atención automatizada"],
   },
 ];
 
 export const herramientas: Bloque[] = [
-  { titulo: "Diseño", items: ["Photoshop", "Illustrator", "Canva"] },
-  { titulo: "Video", items: ["CapCut"] },
   {
-    titulo: "Publicidad y redes",
-    items: ["Meta Ads Manager", "Meta Business Suite", "Instagram Insights"],
+    titulo: "Datos e IA",
+    items: ["Excel", "Google Sheets", "ChatGPT", "Claude"],
   },
   {
-    titulo: "Gestión",
-    items: ["Google Business Profile", "Google Workspace"],
+    titulo: "Publicidad",
+    items: ["Meta Ads Manager", "Meta Business Suite"],
   },
+  { titulo: "Diseño", items: ["Photoshop", "Illustrator", "Canva", "Figma"] },
+  { titulo: "Video y web", items: ["CapCut", "Framer"] },
 ];
+
+/** El CV para bajar desde la web. Es la versión sin la referencia: sus datos
+    de contacto no se publican. El completo lo manda Ailu por mail. */
+export const cv = {
+  titulo: "Descargar CV",
+  texto: "Mi experiencia, formación y herramientas en una página.",
+  archivo: "/cv/ailen-tobal-cv.pdf",
+  boton: "Descargar CV (PDF)",
+} as const;

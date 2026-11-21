@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/components/layout/Reveal";
 import WorkMarquee from "@/components/work/WorkMarquee";
-import { bio, herramientas, queHago, site } from "@/data/site";
+import { bio, cv, herramientas, queHago, site } from "@/data/site";
 
 /**
  * Bio — la portada. Su recorrido contado en primera persona, y debajo la
@@ -88,6 +88,24 @@ export default function Bio() {
             </Reveal>
           ))}
         </dl>
+      </section>
+
+      <section id="cv" className="u-shell mt-[var(--section-y)]">
+        <Reveal>
+          <h2 className="u-eyebrow">{cv.titulo}</h2>
+        </Reveal>
+        <Reveal delay={0.06}>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+            <p className="text-step-0 text-ink/80">{cv.texto}</p>
+            <a
+              href={cv.archivo}
+              download
+              className="inline-flex items-center gap-3 border border-ink px-6 py-3 text-[length:var(--step--1)] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper"
+            >
+              {cv.boton} <span aria-hidden>↓</span>
+            </a>
+          </div>
+        </Reveal>
       </section>
     </>
   );

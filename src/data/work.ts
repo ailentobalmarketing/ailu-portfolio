@@ -96,16 +96,17 @@ export const proyectos: Proyecto[] = [
       "Informes de resultados para Gerencia",
     ],
     logo: "/work/logo-batistella.jpg",
-    // El Cyber va en 3 placas, como el resto de los grupos, con una línea
+    // El Cyber va en 3 piezas (el video del arranque, una placa y el de
+    // sandalias), como el resto de los grupos, con una línea
     // que cuenta qué cubrió la campaña (pedido de Ailu, 21/11/2026).
     grupos: {
       "Cyber Monday 2026":
         "La campaña completa: previa para generar expectativa, lanzamiento con hasta 50% off, 10% extra y 12 cuotas sin interés, venta por categoría con precio de entrada y extensión con beneficios por horario para el cierre.",
     },
     piezas: [
-      { src: "/work/batistella-cyber-previa-1.jpg", grupo: "Cyber Monday 2026", w: 759, h: 1350, alt: "Historia de la previa del Cyber: «¡Hora de jugar! Se viene el C Y _ _ R»" },
+      { src: "/work/batistella-cyber-arranque.mp4", grupo: "Cyber Monday 2026", w: 720, h: 1280, poster: "/work/batistella-cyber-arranque-poster.jpg", sonido: true, alt: "Arranque del Cyber: Ailén en el depósito con el carro y el sello Cyber Monday" },
       { src: "/work/batistella-cyber-lanzamiento.jpg", grupo: "Cyber Monday 2026", w: 759, h: 1350, alt: "Historia de lanzamiento del Cyber: hasta 50% off + 10% extra con el código CYBER10" },
-      { src: "/work/batistella-cyber-categoria-sandalias.jpg", grupo: "Cyber Monday 2026", w: 759, h: 1350, encuadre: "50% 85%", alt: "Historia del Cyber por categoría: sandalias y zuecos desde $49.000" },
+      { src: "/work/batistella-cyber-sandalias.mp4", grupo: "Cyber Monday 2026", w: 720, h: 1280, poster: "/work/batistella-cyber-sandalias-poster.jpg", sonido: true, alt: "Video del Cyber: sandalias en el depósito con hasta 50% off" },
       {
         src: "/work/batistella-v7.mp4",
         grupo: "Lanzamiento primavera-verano",

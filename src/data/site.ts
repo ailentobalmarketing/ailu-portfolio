@@ -52,9 +52,9 @@ export const nav = [
 export const bio = {
   titular: "Hola, soy Ailén.",
   parrafos: [
-    "Empecé a trabajar con marcas mientras terminaba la secundaria y nunca paré. Me formé en Comercialización, pasé por ventas y atención al público, y de a poco el marketing se volvió mi lugar.",
-    "Me gusta entender el negocio antes de diseñar: qué se vende, a quién y por qué. Desde ahí armo la estrategia, pienso las campañas, diseño las piezas y miro los números para ajustar.",
-    "Soy curiosa, organizada y muy de hacer. Me divierte la parte creativa tanto como ver una idea funcionando en el mundo real, y siempre estoy aprendiendo algo nuevo.",
+    "Desde chica me gustó crear, y de a poco eso me llevó al mundo del marketing. Me formé en Comercialización, pasé por ventas y atención al público, y el marketing se volvió mi lugar.",
+    "Trabajo con un punto de vista muy estratégico y me gusta que el trabajo sea integral, con todas las áreas yendo para el mismo lado: marketing, ventas, e-commerce y atención al cliente. Además diseño, y eso es un plus a la hora de bajar las ideas a tierra.",
+    "Soy curiosa, organizada y muy de hacer. Me divierte lo que hago, y siempre estoy aprendiendo algo nuevo.",
   ],
 } as const;
 

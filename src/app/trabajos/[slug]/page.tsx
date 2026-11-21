@@ -106,19 +106,18 @@ export default async function Caso({ params }: PageProps<"/trabajos/[slug]">) {
                 ))}
               </dd>
             </div>
-            {p.enlace && (
-              <div className="border-b border-line py-3">
-                <a
-                  href={p.enlace.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="u-eyebrow transition-opacity duration-500 ease-[var(--ease-soft)] hover:opacity-60"
-                >
-                  {p.enlace.texto} ↗
-                </a>
-              </div>
-            )}
           </dl>
+          {/* El link a su Instagram o su web, como botón: que se vea. */}
+          {p.enlace && (
+            <a
+              href={p.enlace.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 border border-ink px-4 py-2 text-[length:var(--step--1)] transition-colors hover:bg-ink hover:text-paper"
+            >
+              {p.enlace.texto} <span aria-hidden>↗</span>
+            </a>
+          )}
         </Reveal>
       </div>
 
@@ -170,6 +169,13 @@ export default async function Caso({ params }: PageProps<"/trabajos/[slug]">) {
               {g.titulo ?? "Piezas"}
             </h2>
           </Reveal>
+          {g.titulo && p.grupos?.[g.titulo] && (
+            <Reveal>
+              <p className="u-measure mt-4 text-[length:var(--step--1)] text-ink/80">
+                {p.grupos[g.titulo]}
+              </p>
+            </Reveal>
+          )}
           <div className="mt-6 grid grid-cols-3 items-start gap-[clamp(0.4rem,0.2rem+1vw,0.9rem)] md:grid-cols-4 lg:grid-cols-5">
             {g.piezas.map((f, i) => (
               <Reveal key={f.src}>

@@ -69,6 +69,8 @@ export type Proyecto = {
       Va antes que el resto de las piezas, porque lo que Ailu quiere mostrar es
       el armado de la campaña y no el diseño suelto (21/11/2026). */
   campana?: { titulo: string; fases: Fase[] };
+  /** Una línea que acompaña el título de un grupo de piezas. */
+  grupos?: Record<string, string>;
   demo?: boolean;
 };
 
@@ -94,51 +96,16 @@ export const proyectos: Proyecto[] = [
       "Informes de resultados para Gerencia",
     ],
     logo: "/work/logo-batistella.jpg",
-    campana: {
-      titulo: "Cyber Monday 2026, de punta a punta",
-      fases: [
-        {
-          titulo: "Previa",
-          texto:
-            "Generar expectativa antes del lanzamiento: un juego para adivinar qué se venía, el recordatorio de las fechas (2, 3 y 4 de noviembre) y un beneficio extra para la comunidad.",
-          piezas: [
-            { src: "/work/batistella-cyber-previa-1.jpg", w: 759, h: 1350, alt: "Historia de la previa: «¡Hora de jugar! Se viene el C Y _ _ R»" },
-            { src: "/work/batistella-cyber-previa-2.jpg", w: 759, h: 1350, alt: "Historia de la previa con las fechas: 2, 3 y 4 de noviembre" },
-            { src: "/work/batistella-cyber-comunidad.jpg", w: 759, h: 1350, alt: "Historia para la comunidad: «¡Beneficio extra! ¡Sumate!»" },
-          ],
-        },
-        {
-          titulo: "Lanzamiento",
-          texto:
-            "Una oferta principal simple de comunicar en todos los canales: hasta 50% off, 10% extra con el código CYBER10 y hasta 12 cuotas sin interés.",
-          piezas: [
-            { src: "/work/batistella-cyber-arranque.mp4", w: 720, h: 1280, poster: "/work/batistella-cyber-arranque-poster.jpg", sonido: true, alt: "Arranque del Cyber: Ailén en el depósito con el carro y el sello Cyber Monday" },
-            { src: "/work/batistella-cyber-lanzamiento.jpg", w: 759, h: 1350, alt: "Historia de lanzamiento: hasta 50% off + 10% extra con el código CYBER10" },
-          ],
-        },
-        {
-          titulo: "Venta por categoría",
-          texto:
-            "Para sostener la venta los tres días: comunicación por categoría con precio de entrada, para que cada público encuentre su producto rápido.",
-          piezas: [
-            { src: "/work/batistella-cyber-categoria-sandalias.jpg", w: 759, h: 1350, alt: "Historia por categoría: sandalias y zuecos desde $49.000" },
-            { src: "/work/batistella-cyber-categoria-zapatos.jpg", w: 759, h: 1350, alt: "Historia por categoría: zapatos de vestir y urbanos desde $65.000" },
-            { src: "/work/batistella-cyber-sandalias.mp4", w: 720, h: 1280, poster: "/work/batistella-cyber-sandalias-poster.jpg", sonido: true, alt: "Video del Cyber: sandalias en el depósito con hasta 50% off" },
-          ],
-        },
-        {
-          titulo: "Extensión y cierre",
-          texto:
-            "Extender la campaña y sumar beneficios por horario para cerrar con urgencia.",
-          piezas: [
-            { src: "/work/batistella-cyber-extension.jpg", w: 759, h: 1350, alt: "Historia de la extensión: «¡Nos extendimos!», toda la página con 10% extra" },
-            { src: "/work/batistella-cyber-flash.jpg", w: 759, h: 1350, alt: "Historia del cierre: hoy de 19 a 00 h, toda la página con 10% extra" },
-          ],
-        },
-      ],
+    // El Cyber va en 3 placas, como el resto de los grupos, con una línea
+    // que cuenta qué cubrió la campaña (pedido de Ailu, 21/11/2026).
+    grupos: {
+      "Cyber Monday 2026":
+        "La campaña completa: previa para generar expectativa, lanzamiento con hasta 50% off, 10% extra y 12 cuotas sin interés, venta por categoría con precio de entrada y extensión con beneficios por horario para el cierre.",
     },
-    // Debajo de la campaña, otras acciones del año.
     piezas: [
+      { src: "/work/batistella-cyber-previa-1.jpg", grupo: "Cyber Monday 2026", w: 759, h: 1350, alt: "Historia de la previa del Cyber: «¡Hora de jugar! Se viene el C Y _ _ R»" },
+      { src: "/work/batistella-cyber-lanzamiento.jpg", grupo: "Cyber Monday 2026", w: 759, h: 1350, alt: "Historia de lanzamiento del Cyber: hasta 50% off + 10% extra con el código CYBER10" },
+      { src: "/work/batistella-cyber-categoria-sandalias.jpg", grupo: "Cyber Monday 2026", w: 759, h: 1350, encuadre: "50% 85%", alt: "Historia del Cyber por categoría: sandalias y zuecos desde $49.000" },
       {
         src: "/work/batistella-v7.mp4",
         grupo: "Lanzamiento primavera-verano",
@@ -215,6 +182,10 @@ export const proyectos: Proyecto[] = [
     rubro: "Calzado outdoor",
     rol: "Diseño y Marketing · desde mayo 2026",
     logo: "/work/logo-macboot.jpg",
+    enlace: {
+      url: "https://www.instagram.com/macboot.ar/",
+      texto: "@macboot.ar en Instagram",
+    },
     resumen:
       "Campañas de pauta para una marca técnica nueva en Argentina, pensadas para generar tráfico a la web.",
     texto: [
@@ -281,7 +252,7 @@ export const proyectos: Proyecto[] = [
     piezas: [],
     enlace: {
       url: "https://www.instagram.com/dj.presskit/",
-      texto: "Ver en Instagram",
+      texto: "@dj.presskit en Instagram",
     },
   },
   {
@@ -389,7 +360,7 @@ export const proyectos: Proyecto[] = [
     ],
     servicios: ["UGC para pauta", "Guion", "Grabación y edición"],
     logo: "/work/logo-sommy.jpg",
-    enlace: { url: "https://sommy.com.ar/", texto: "Ver la web de Sommy" },
+    enlace: { url: "https://sommy.com.ar/", texto: "sommy.com.ar" },
     piezas: [
       {
         src: "/work/sommy-v1.mp4",

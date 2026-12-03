@@ -54,7 +54,7 @@ export const bio = {
   parrafos: [
     "Desde chica me gustó crear, y de a poco eso me llevó al mundo del marketing. Me formé en Comercialización, pasé por ventas y atención al público, y el marketing se volvió mi lugar.",
     "Trabajo con un punto de vista muy estratégico y me gusta que el trabajo sea integral, con todas las áreas yendo para el mismo lado: marketing, ventas, e-commerce y atención al cliente. Además diseño, y eso es un plus a la hora de bajar las ideas a tierra.",
-    "Soy curiosa, organizada y muy de hacer. Me divierte lo que hago, y siempre estoy aprendiendo algo nuevo.",
+    "Me divierte lo que hago, disfruto el trabajo en equipo y siempre estoy aprendiendo algo nuevo.",
   ],
 } as const;
 
